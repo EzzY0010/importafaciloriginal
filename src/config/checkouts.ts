@@ -28,9 +28,8 @@ export const SPOTIFY_CHECKOUTS = {
   annual: `${SPOTIFY_CHECKOUT_BASE}NINH4BT`,
 } as const;
 
-/** Checkout da oferta Canva Pro Anual no CN Pay. */
-export const CANVA_PRO_CHECKOUT_URL =
-  "https://checkout.appcnpay.com/checkout/cmx6jitif0q8v01oho4x7rf27?offer=RDWHBGU";
+/** Será preenchido quando a oferta do Canva for criada no CN Pay. */
+export const CANVA_PRO_CHECKOUT_URL: string | null = null;
 
 export const getPlanCheckoutUrl = (planId: PlanId) => CN_PAY_CHECKOUTS[planId];
 
