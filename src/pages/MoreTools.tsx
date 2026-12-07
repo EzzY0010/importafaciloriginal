@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Loader2, MessageCircle, Smartphone } from "lucide-react";
+import { ArrowLeft, Check, Loader2, MessageCircle, Palette, Smartphone, Sparkles, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { getSupabaseClient } from "@/lib/backend";
+import { CANVA_PRO_CHECKOUT_URL } from "@/config/checkouts";
 import SpotifyPlans from "@/components/SpotifyPlans";
 
 const MoreTools = () => {
@@ -19,6 +20,7 @@ const MoreTools = () => {
     Vinted: ["Espanha", "Reino Unido", "Portugal"],
     Depop: ["EUA"],
   };
+  const canvaSavings = 290 - 67.90;
 
   const handleVirtualNumberPayment = async () => {
     if (!virtualService || !virtualCountry || virtualPayLoading) return;
@@ -56,11 +58,42 @@ const MoreTools = () => {
       <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-6 sm:pt-24">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-gold/80">Mais Ferramentas</p>
         <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Recursos extras para sua operação internacional.</h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-hero-foreground/65">Spotify e números virtuais ficam aqui, separados do produto principal, para você encontrar cada solução no momento certo.</p>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-hero-foreground/65">Canva Pro, Spotify e números virtuais ficam aqui, separados do produto principal, para você encontrar cada solução no momento certo.</p>
       </section>
 
       <section className="border-y border-hero-foreground/5 bg-hero-foreground/[0.018] px-5 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl"><SpotifyPlans /></div>
+        <div className="mx-auto max-w-6xl space-y-8">
+          <article className="relative overflow-hidden rounded-3xl border border-gold/35 bg-gradient-to-br from-gold/[0.16] via-hero-foreground/[0.045] to-hero-foreground/[0.02] p-6 shadow-[0_0_42px_hsl(43_90%_55%_/_0.10)] sm:p-8">
+            <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-gold/15 blur-3xl" />
+            <div className="relative grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+              <div>
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-gold-foreground"><Sparkles className="h-3.5 w-3.5" /> Oferta especial</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold"><Tag className="h-3.5 w-3.5" /> 77% de economia</span>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold"><Palette className="h-6 w-6" /></span>
+                  <div>
+                    <h2 className="text-2xl font-extrabold text-hero-foreground sm:text-3xl">Canva Pro Anual</h2>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-hero-foreground/65">Crie artes, catálogos e conteúdos profissionais para sua loja com o Canva Pro durante um ano inteiro.</p>
+                  </div>
+                </div>
+                <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                  {["Acesso Pro por 12 meses", "Recursos premium do Canva", "Ideal para identidade visual", "Ative depois da confirmação"].map((feature) => <li key={feature} className="flex items-center gap-2 text-sm text-hero-foreground/80"><Check className="h-4 w-4 shrink-0 text-gold" /> {feature}</li>)}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-gold/20 bg-hero-foreground/[0.045] p-5 text-center">
+                <p className="text-xs text-hero-foreground/50 line-through">De R$ 290,00 por ano</p>
+                <p className="mt-1 flex items-baseline justify-center gap-2"><span className="text-sm font-semibold text-hero-foreground/55">R$</span><span className="text-5xl font-extrabold tracking-tight text-gold">67,90</span></p>
+                <p className="mt-1 text-xs text-hero-foreground/55">pagamento único · 12 meses</p>
+                <p className="mt-3 rounded-lg bg-gold/10 px-3 py-2 text-xs font-semibold text-gold">Você economiza R$ {canvaSavings.toFixed(2).replace(".", ",")}</p>
+                {CANVA_PRO_CHECKOUT_URL ? <Button asChild className="mt-4 h-11 w-full rounded-xl bg-gold font-bold text-gold-foreground hover:bg-gold/90"><a href={CANVA_PRO_CHECKOUT_URL}>Comprar Canva Pro Anual</a></Button> : <Button disabled className="mt-4 h-11 w-full rounded-xl bg-gold/40 font-bold text-gold-foreground">Checkout em configuração</Button>}
+                <p className="mt-3 text-[11px] leading-relaxed text-hero-foreground/45">O checkout será liberado assim que a oferta do Canva for cadastrada no CN Pay.</p>
+              </div>
+            </div>
+          </article>
+          <SpotifyPlans />
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
