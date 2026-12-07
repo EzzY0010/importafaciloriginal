@@ -28,6 +28,9 @@ export const SPOTIFY_CHECKOUTS = {
   annual: `${SPOTIFY_CHECKOUT_BASE}NINH4BT`,
 } as const;
 
+/** Será preenchido quando a oferta do Canva for criada no CN Pay. */
+export const CANVA_PRO_CHECKOUT_URL: string | null = null;
+
 export const getPlanCheckoutUrl = (planId: PlanId) => CN_PAY_CHECKOUTS[planId];
 
 /** O webhook continua sendo a fonte de verdade para liberar acesso. */
