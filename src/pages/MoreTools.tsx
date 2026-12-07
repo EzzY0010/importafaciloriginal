@@ -135,3 +135,4 @@ const MoreTools = () => {
 };
 
 export default MoreTools;
+// Deploy sync: mantém esta versão alinhada ao deploy de produção.
