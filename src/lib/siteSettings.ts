@@ -66,7 +66,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   elite_badge: "Melhor custo-benefício",
   elite_included_benefit: "1 ano de Spotify Premium",
   usa_title: "ImportaFácil Direct",
-  usa_description: "Grupo exclusivo e atendimento personalizado para quem não quer ter o trabalho de importar. Você escolhe a peça ou boné de luxo na gringa, nós cuidamos de toda a importação e cobramos uma taxa fixa de 30% sobre o pedido.",
+  usa_description: "Grupo exclusivo e atendimento personalizado para quem não quer ter o trabalho de importar. Você escolhe a peça ou boné de luxo na gringa, nós cuidamos de toda a importação e cobramos uma taxa fixa de 30% sobre o pedido. A compra pode ser feita a partir de uma peça.",
   usa_features: "Acesso a produtos e oportunidades exclusivas\nCompra intermediada com segurança total\nAs peças podem chegar em até 7 dias\nSem burocracia com alfândega e taxas surpresa\nIdeal para peças exclusivas e bonés de luxo\nSuporte e acompanhamento direto pelo WhatsApp",
   usa_price: "12,90",
   usa_period: "/mês · cobrança recorrente",
@@ -86,6 +86,12 @@ export function parseSiteSettings(value: unknown): SiteSettings {
     if (typeof nextValue === typeof DEFAULT_SITE_SETTINGS[key]) {
       (result as unknown as Record<string, unknown>)[key] = nextValue;
     }
+  }
+  if (result.usa_description.includes("A compra deve ser feita em atacado.")) {
+    result.usa_description = result.usa_description.replace(
+      "A compra deve ser feita em atacado.",
+      "A compra pode ser feita a partir de uma peça.",
+    );
   }
   return result;
 }
