@@ -106,8 +106,9 @@ const landingPlans: LandingPlan[] = [
   {
     title: "ImportaFácil Direct",
     description: "Grupo exclusivo e atendimento personalizado para quem não quer ter o trabalho de importar. Você escolhe a peça ou boné de luxo na gringa, nós cuidamos de toda a importação e cobramos uma taxa fixa de 30% sobre o pedido.",
-    price: "37,90",
+    price: "12,90",
     period: "/mês · cobrança recorrente",
+    previousPrice: "37,90",
     features: [
       "Acesso a produtos e oportunidades exclusivas",
       "Compra intermediada com segurança total",
