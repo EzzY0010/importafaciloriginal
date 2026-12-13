@@ -11,9 +11,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { isBackendConfigured } from "@/lib/backend";
 import AppResilience from "@/components/AppResilience";
+import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import { ThemeProvider } from "next-themes";
 
-const LandingPage = React.lazy(() => import("./pages/LandingPage"));
+import LandingPage from "./pages/LandingPage";
 const Login = React.lazy(() => import("./pages/Login"));
 const Signup = React.lazy(() => import("./pages/Signup"));
 const Dashboard = React.lazy(() => import("./pages/Dashboard"));
@@ -29,8 +30,11 @@ const MoreTools = React.lazy(() => import("./pages/MoreTools"));
 const queryClient = new QueryClient();
 
 const Loading = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+  <div className="flex min-h-screen items-center justify-center bg-hero px-6 text-center text-hero-foreground">
+    <div className="space-y-3">
+      <div className="mx-auto h-2 w-16 rounded-full bg-gold/70" />
+      <p className="text-sm font-semibold tracking-wide">Abrindo o ImportaFácil...</p>
+    </div>
   </div>
 );
 
@@ -115,6 +119,7 @@ const App = () => (
         <AuthProvider>
           <TooltipProvider>
           <AppResilience />
+          <WhatsAppFloatingButton />
           <Toaster />
           <Sonner />
           <BrowserRouter>
