@@ -8,6 +8,13 @@
       "when": 1791081653081,
       "tag": "0000_subscription_expiry_access",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797189831742,
+      "tag": "0001_restrict_payment_updates",
+      "breakpoints": true
     }
   ]
 }
