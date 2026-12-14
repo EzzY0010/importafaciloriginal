@@ -61,6 +61,7 @@ type LandingPlan = {
   price: string;
   period: string;
   previousPrice?: string;
+  promoText?: string;
   includedBenefit?: string;
   checkoutUrl?: string;
   whatsappUrl: string;
@@ -80,6 +81,7 @@ const landingPlans: LandingPlan[] = [
     price: "47,90",
     period: "/mês · cobrança recorrente",
     previousPrice: "147,00",
+    promoText: "1º mês por R$ 17,90 (promocional). A partir do 2º mês, R$ 47,90/mês, cobrança recorrente. Cancele quando quiser.",
     checkoutUrl: PUBLIC_CARD_SUBSCRIPTION_CHECKOUTS.beginners,
     whatsappUrl: WHATSAPP_LINKS.beginners,
     features: ["Calculadora Pro", "Grupo exclusivo de networking", "Suporte para dúvidas", "Passo a passo individual com o mentor", "Aprendizado em Vinted e Grailed"],
@@ -161,6 +163,7 @@ const LandingPlanCard = ({ plan }: { plan: LandingPlan }) => (
       {plan.previousPrice && <p className="text-xs text-hero-foreground/55 line-through">De R$ {plan.previousPrice}</p>}
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5"><span className="text-xs font-semibold text-hero-foreground/55">R$</span><span className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${plan.featured ? "text-gold" : "text-hero-foreground"}`}>{plan.price}</span><span className="text-xs text-hero-foreground/55">{plan.period}</span></p>
     </div>
+    {plan.promoText && <p className="mb-5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2.5 text-xs font-bold leading-relaxed text-gold">{plan.promoText}</p>}
     {plan.includedBenefit && <div className="mb-5 flex items-center gap-2 rounded-xl border border-gold/25 bg-gold/10 px-3 py-2.5 text-xs font-bold text-gold"><Sparkles className="h-4 w-4 shrink-0" />{plan.includedBenefit}</div>}
     <div className="mb-6 flex-1 space-y-2.5">
       {plan.features.map((feature) => <div key={feature} className="flex items-start gap-2 text-xs leading-relaxed text-hero-foreground/80"><Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" /><span>{feature}</span></div>)}
