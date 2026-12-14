@@ -92,8 +92,8 @@ const landingPlans: LandingPlan[] = [
     shortLabel: "Acompanhamento completo",
     audience: "Para quem quer estrutura, profundidade e acesso vitalício.",
     description: "Acompanhamento completo e acesso vitalício ao ecossistema para avançar em diferentes plataformas e etapas da operação.",
-    price: "297,00",
-    period: "à vista · pagamento único",
+    price: "147,90",
+    period: "à vista · vitalício",
     previousPrice: "497,00",
     includedBenefit: "1 ano de Spotify Premium",
     checkoutUrl: getPlanCheckoutUrl("anual"),
@@ -190,7 +190,7 @@ const LandingPage = () => {
     return () => { active = false; if (channel) void channel.unsubscribe(); };
   }, []);
 
-  const publicPlans: LandingPlan[] = landingPlans.map((plan) => plan.id === "beginners" ? { ...plan, title: settings.beginners_title, description: settings.beginners_description, price: settings.beginners_price, period: settings.beginners_period, previousPrice: settings.beginners_previous_price.trim() || plan.previousPrice } : plan.id === "elite" ? { ...plan, title: settings.elite_title, description: settings.elite_description, price: settings.elite_price, period: settings.elite_period, previousPrice: settings.elite_previous_price.trim() || plan.previousPrice, includedBenefit: settings.elite_included_benefit.trim() || plan.includedBenefit } : { ...plan, title: settings.usa_title, description: settings.usa_description, price: settings.usa_price, period: settings.usa_period, features: settings.usa_features.split("\n").map((feature) => feature.trim()).filter(Boolean) });
+  const publicPlans: LandingPlan[] = landingPlans.map((plan) => plan.id === "beginners" ? { ...plan, title: settings.beginners_title, description: settings.beginners_description, price: settings.beginners_price, period: settings.beginners_period, previousPrice: settings.beginners_previous_price.trim() || plan.previousPrice } : plan.id === "elite" ? { ...plan, title: settings.elite_title, description: settings.elite_description, price: "147,90", period: "à vista · vitalício", previousPrice: "497,00", includedBenefit: settings.elite_included_benefit.trim() || plan.includedBenefit } : { ...plan, title: settings.usa_title, description: settings.usa_description, price: settings.usa_price, period: settings.usa_period, features: settings.usa_features.split("\n").map((feature) => feature.trim()).filter(Boolean) });
   const whatsappGeneral = settings.whatsapp_number.replace(/\D/g, "") ? `https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}` : WHATSAPP_GENERAL;
 
   return (
